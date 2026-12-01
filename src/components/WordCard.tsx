@@ -1,4 +1,5 @@
-import { Pressable, View } from 'react-native';
+import { useState } from 'react';
+import { LayoutAnimation, Pressable, View } from 'react-native';
 import { SCALE, Text } from './Text';
 import { Ionicons } from '@expo/vector-icons';
 import type { Word } from '../lib/vocab';
@@ -88,6 +89,8 @@ function Forms({ word }: { word: Word }) {
  */
 export function WordDetails({ word, head }: { word: Word; head?: boolean }) {
   const s = useStyles();
+  const { c } = useTheme();
+  const [showEx, setShowEx] = useState(false);
   const pos = [word.pos, word.pos === 'noun' && word.gender ? GENDER[word.gender] : null].filter(Boolean).join(' · ');
   const meta = [word.ipa, pos].filter(Boolean).join('  ·  ');
   return (
@@ -103,7 +106,20 @@ export function WordDetails({ word, head }: { word: Word; head?: boolean }) {
 
       {word.examples.length > 0 && (
         <View style={s.examples}>
-          {word.examples.map((ex) => (
+          <Pressable
+            onPress={() => {
+              LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+              setShowEx((v) => !v);
+            }}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: showEx }}
+            style={({ pressed }) => [s.exToggle, pressed && { opacity: 0.6 }]}
+          >
+            <Text style={s.exToggleText}>Examples ({word.examples.length})</Text>
+            <Ionicons name={showEx ? 'chevron-up' : 'chevron-down'} size={18} color={c.muted} />
+          </Pressable>
+          {showEx &&
+            word.examples.map((ex) => (
             <View key={ex.it} style={s.example}>
               <View style={{ flex: 1 }}>
                 <Text style={s.exIt}>
@@ -148,7 +164,7 @@ export function WordCard({ word }: { word: Word }) {
       <Text style={s.en} maxFontSizeMultiplier={SCALE.title}>
         {word.en}
       </Text>
-      <WordDetails word={word} />
+      <WordDetails key={word.id} word={word} />
     </View>
   );
 }
@@ -171,6 +187,8 @@ const useStyles = makeStyles((c) => ({
   formLabel: { ...F.semibold, fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase', color: c.muted },
   formValue: { ...F.semibold, fontSize: 16, color: c.text, marginTop: 2 },
   examples: { marginTop: 20, gap: 8 },
+  exToggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: c.surface, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 14 },
+  exToggleText: { ...F.semibold, fontSize: 14, color: c.muted },
   example: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: c.surface, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 14 },
   exIt: { ...F.regular, fontSize: 16, color: c.text },
   hit: { ...F.bold, color: c.accent.purple.text },
