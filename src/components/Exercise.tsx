@@ -46,7 +46,7 @@ function MultipleChoice({ word, top, onAnswered }: Props) {
         <>
           {top}
           <Prompt big={word.it} sub={word.ipa} speak={word.it} />
-          <View style={{ gap: 10 }}>
+          <View style={{ gap: 8 }}>
             {options.map((o) => {
               const right = o.id === word.id;
               const solid = done && right ? c.accent.green.fg : done && o.id === picked ? c.accent.red.fg : null;
@@ -131,16 +131,12 @@ function Layout({ word, card, done, outcome, footer }: { word: Word; card: React
   const s = useStyles();
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ gap: 14 }}>
+      <View style={{ gap: 10 }}>
         <View style={s.card}>{card}</View>
         {done && <Banner outcome={outcome} />}
         {done && (
           <View style={s.card}>
-            <View style={s.detailsHead}>
-              <Text style={s.detailsIt}>{word.it}</Text>
-              <SpeakButton text={word.it} size={20} />
-            </View>
-            <WordDetails word={word} head />
+            <WordDetails word={word} head compact />
           </View>
         )}
       </View>
@@ -185,20 +181,18 @@ function Banner({ outcome }: { outcome: Outcome }) {
 }
 
 const useStyles = makeStyles((c) => ({
-  card: { backgroundColor: c.card, borderRadius: 28, padding: 22, borderWidth: 1, borderColor: c.border, gap: 20 },
-  prompt: { alignItems: 'center', gap: 4, paddingTop: 18, paddingBottom: 6 },
-  big: { ...F.bold, fontSize: 38, letterSpacing: -0.76, color: c.text, textAlign: 'center', flexShrink: 1 },
-  sub: { ...F.regular, fontSize: 17, color: c.muted },
-  option: { minHeight: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 44, paddingVertical: 12 },
-  optionText: { ...F.regular, fontSize: 17, color: c.text, textAlign: 'center' },
+  card: { backgroundColor: c.card, borderRadius: 24, padding: 18, borderWidth: 1, borderColor: c.border, gap: 14 },
+  prompt: { alignItems: 'center', gap: 2, paddingTop: 8, paddingBottom: 2 },
+  big: { ...F.bold, fontSize: 34, letterSpacing: -0.68, color: c.text, textAlign: 'center', flexShrink: 1 },
+  sub: { ...F.regular, fontSize: 16, color: c.muted },
+  option: { minHeight: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 44, paddingVertical: 10 },
+  optionText: { ...F.regular, fontSize: 16, color: c.text, textAlign: 'center' },
   optionOn: { ...F.semibold, color: '#FFFFFF' },
   optionIcon: { position: 'absolute', right: 16, top: '50%', marginTop: -10 },
-  input: { ...F.regular, borderWidth: 1.5, borderColor: c.border, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 14, fontSize: 20, color: c.text, backgroundColor: c.surface },
+  input: { ...F.regular, borderWidth: 1.5, borderColor: c.border, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 12, fontSize: 19, color: c.text, backgroundColor: c.surface },
   answer: { ...F.medium, fontSize: 16, color: c.text, textAlign: 'center' },
-  banner: { borderRadius: 20, paddingVertical: 14, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  banner: { borderRadius: 18, paddingVertical: 10, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 10 },
   msg: { ...F.semibold, fontSize: 16, flex: 1 },
-  detailsHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: -16 },
-  detailsIt: { ...F.bold, fontSize: 26, color: c.text, flexShrink: 1 },
   footer: { marginTop: 'auto', paddingTop: 12 },
   row: { flexDirection: 'row', gap: 8 },
 }));

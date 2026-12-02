@@ -66,15 +66,15 @@ function formsOf(word: Word): { label: string; value: string }[] {
   ];
 }
 
-function Forms({ word }: { word: Word }) {
+function Forms({ word, compact }: { word: Word; compact?: boolean }) {
   const s = useStyles();
   const forms = formsOf(word).filter((f) => !!f.value);
   if (forms.length === 0) return null;
   const width = forms.length === 3 ? '31.5%' : '48.5%';
   return (
-    <View style={s.forms}>
+    <View style={[s.forms, compact && { marginTop: 10, rowGap: 6 }]}>
       {forms.map((f) => (
-        <View key={f.label} style={[s.form, { width }]}>
+        <View key={f.label} style={[s.form, { width }, compact && { paddingVertical: 6 }]}>
           <Text style={s.formLabel}>{f.label}</Text>
           <Text style={s.formValue}>{f.value}</Text>
         </View>
@@ -87,7 +87,7 @@ function Forms({ word }: { word: Word }) {
  * Full word data below the headword: alternatives, forms and examples.
  * `head` also shows the English meaning plus pronunciation and part of speech.
  */
-export function WordDetails({ word, head }: { word: Word; head?: boolean }) {
+export function WordDetails({ word, head, compact }: { word: Word; head?: boolean; compact?: boolean }) {
   const s = useStyles();
   const { c } = useTheme();
   const [showEx, setShowEx] = useState(false);
@@ -102,10 +102,10 @@ export function WordDetails({ word, head }: { word: Word; head?: boolean }) {
         </>
       )}
       {word.alt.length > 0 && <Text style={s.alt}>also: {word.alt.join(', ')}</Text>}
-      <Forms word={word} />
+      <Forms word={word} compact={compact} />
 
       {word.examples.length > 0 && (
-        <View style={s.examples}>
+        <View style={[s.examples, compact && { marginTop: 10 }]}>
           <Pressable
             onPress={() => {
               LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
