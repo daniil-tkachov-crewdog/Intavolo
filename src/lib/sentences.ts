@@ -1,5 +1,6 @@
 import data from '../../assets/sentences.json';
-import { LEVEL_NAMES, type Level } from './vocab';
+import wordMap from '../../assets/sentence-words.json';
+import { LEVEL_NAMES, WORD_BY_ID, type Level } from './vocab';
 
 // Built by scripts/build-sentences from Tatoeba (native speakers only, CC BY 2.0 FR).
 
@@ -13,6 +14,16 @@ export interface Sentence {
 
 export const SENTENCES = data as Sentence[];
 export const SESSION = 10;
+
+const WORD_MAP = wordMap as Record<string, number>;
+const tokenize = (s: string) => s.replace(/[’`]/g, "'").match(/[A-Za-zÀ-ÿ]+'?/g) ?? [];
+
+/** Vocabulary words for a written chunk ("giardino," or "c'è"): English plus the base form when it differs. */
+export const wordFor = (chunk: string) =>
+  tokenize(chunk).flatMap((t) => {
+    const w = WORD_BY_ID.get(WORD_MAP[t.toLowerCase()]);
+    return w ? [{ en: w.en, lemma: w.it.toLowerCase() !== t.toLowerCase() ? w.it : null }] : [];
+  });
 
 export type Source = 'mine' | Level;
 

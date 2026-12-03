@@ -6,6 +6,7 @@ import { matchesTiles, matchesTranslation, tiles } from '../lib/translate';
 import type { Sentence } from '../lib/sentences';
 import { Button } from './Button';
 import { SpeakButton } from './WordCard';
+import { TappableSentence } from './TappableSentence';
 import { F, makeStyles, useTheme } from '../lib/theme';
 
 const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
@@ -171,7 +172,7 @@ function Layout(props: { top: ReactNode; sentence: Sentence; task: string; body:
           <View style={{ gap: 6 }}>
             <Text style={s.task}>{task}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Text style={s.it}>{sentence.it}</Text>
+              <TappableSentence text={sentence.it} />
               <SpeakButton text={sentence.it} size={20} look="soft" />
             </View>
           </View>
@@ -195,7 +196,6 @@ function Layout(props: { top: ReactNode; sentence: Sentence; task: string; body:
 const useStyles = makeStyles((c) => ({
   card: { backgroundColor: c.card, borderRadius: 28, padding: 22, borderWidth: 1, borderColor: c.border, gap: 18 },
   task: { ...F.medium, fontSize: 14, color: c.muted },
-  it: { ...F.semibold, fontSize: 22, lineHeight: 30, color: c.text, flexShrink: 1 },
   input: { ...F.regular, borderWidth: 1.5, borderColor: c.border, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 14, fontSize: 18, minHeight: 56, color: c.text, backgroundColor: c.surface },
   judge: { gap: 8 },
   judgeTitle: { ...F.semibold, fontSize: 14, color: c.muted },
